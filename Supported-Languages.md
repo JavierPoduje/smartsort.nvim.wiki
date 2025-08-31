@@ -646,6 +646,47 @@ Supports [css](#css) definitions.
 ## typescript<a name="typescript"></a>
 Supports [javascript](#javascript) definitions.
 
+### class_declaration
+- query:
+    ```schema
+    [
+        (export_statement (class_declaration (type_identifier) @identifier))
+        (class_declaration (type_identifier) @identifier)
+    ] @block
+    ```
+- example:
+    ```javascript
+    /*
+     * ===== Before sorting =====
+     */
+    class Zebra {
+        // implementation
+    }
+
+    class Apple {
+        // implementation
+    }
+
+    export class Banana {
+        // implementation
+    }
+
+    /*
+     * ===== After sorting =====
+     */
+    class Apple {
+        // implementation
+    }
+
+    export class Banana {
+        // implementation
+    }
+
+    class Zebra {
+        // implementation
+    }
+    ```
+
 ### interface_declaration
 - query:
     ```schema
@@ -739,6 +780,10 @@ Supports [javascript](#javascript) definitions.
     ```
 
 ## vue<a name="vue"></a>
+### Embedded Languages
+In the `<script>` section, supports [javascript](#javascript) and [typescript](#typescript).
+In the `<style>` section, supports [css](#css) and [scss](#scss).
+
 ### directive_attribute
 - query:
     ```schema
@@ -750,19 +795,20 @@ Supports [javascript](#javascript) definitions.
      * ===== Before sorting =====
      */
     <template>
-      <div v-if="show" v-for="item in items" v-model="value" />
+      <my-component
+        :bbb="bbb"
+        :title="title"
+        :aaa="aaa" />
     </template>
 
     /*
      * ===== After sorting =====
      */
     <template>
-      <div v-for="item in items" v-if="show" v-model="value" />
+      <my-component
+        :aaa="aaa"
+        :bbb="bbb"
+        :title="title" />
     </template>
     ```
-
-### Embedded Languages
-In the `<script>` section, supports [javascript](#javascript) and [typescript](#typescript).
-In the `<style>` section, supports [css](#css) and [scss](#scss).
-
 
