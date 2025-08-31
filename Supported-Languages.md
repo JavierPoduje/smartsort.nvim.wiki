@@ -4,7 +4,6 @@
 - [javascript](#javascript)
 - [lua](#lua)
 - [scss](#scss)
-- [twig](#twig)
 - [typescript](#typescript)
 - [vue](#vue)
 
@@ -234,13 +233,535 @@
     }
     ```
 ## javascript<a name="javascript"></a>
+### class_declaration
+- query:
+    ```schema
+    [
+        (export_statement (class_declaration (type_identifier) @identifier))
+        (class_declaration (type_identifier) @identifier)
+    ] @block
+    ```
+- example:
+    ```javascript
+    /*
+     * ===== Before sorting =====
+     */
+    class Zebra {
+        // implementation
+    }
 
+    class Apple {
+        // implementation
+    }
+
+    export class Banana {
+        // implementation
+    }
+
+    /*
+     * ===== After sorting =====
+     */
+    class Apple {
+        // implementation
+    }
+
+    export class Banana {
+        // implementation
+    }
+
+    class Zebra {
+        // implementation
+    }
+    ```
+
+### expression_statement
+- query:
+    ```schema
+    (expression_statement
+      (call_expression function: (identifier) @identifier)
+    ) @block
+    ```
+- example:
+    ```javascript
+    /*
+     * ===== Before sorting =====
+     */
+    processData();
+    calculateSum();
+    validateInput();
+
+    /*
+     * ===== After sorting =====
+     */
+    calculateSum();
+    processData();
+    validateInput();
+    ```
+
+### function_declaration
+- query:
+    ```schema
+    [
+        (export_statement (function_declaration (identifier) @identifier))
+        (function_declaration (identifier) @identifier)
+    ] @block
+    ```
+- example:
+    ```javascript
+    /*
+     * ===== Before sorting =====
+     */
+    function processData() {
+        // implementation
+    }
+
+    function calculateSum() {
+        // implementation
+    }
+
+    export function validateInput() {
+        // implementation
+    }
+
+    /*
+     * ===== After sorting =====
+     */
+    function calculateSum() {
+        // implementation
+    }
+
+    function processData() {
+        // implementation
+    }
+
+    export function validateInput() {
+        // implementation
+    }
+    ```
+
+### lexical_declaration
+- query:
+    ```schema
+    [
+       (export_statement (lexical_declaration (variable_declarator (identifier) @identifier)))
+       (lexical_declaration (variable_declarator (identifier) @identifier))
+    ] @block
+    ```
+- example:
+    ```javascript
+    /*
+     * ===== Before sorting =====
+     */
+    const zebra = "zebra";
+    let apple = "apple";
+    export const banana = "banana";
+
+    /*
+     * ===== After sorting =====
+     */
+    let apple = "apple";
+    export const banana = "banana";
+    const zebra = "zebra";
+    ```
+
+### method_definition
+- query:
+    ```schema
+    (method_definition (property_identifier) @identifier) @block
+    ```
+- example:
+    ```javascript
+    /*
+     * ===== Before sorting =====
+     */
+    class MyClass {
+        processData() {
+            // implementation
+        }
+
+        calculateSum() {
+            // implementation
+        }
+
+        validateInput() {
+            // implementation
+        }
+    }
+
+    /*
+     * ===== After sorting =====
+     */
+    class MyClass {
+        calculateSum() {
+            // implementation
+        }
+
+        processData() {
+            // implementation
+        }
+
+        validateInput() {
+            // implementation
+        }
+    }
+    ```
+
+### pair
+- query:
+    ```schema
+    (pair (property_identifier) @identifier) @block
+    ```
+- example:
+    ```javascript
+    /*
+     * ===== Before sorting =====
+     */
+    const data = {
+        zebra: 3,
+        apple: 1,
+        banana: 2,
+    };
+
+    /*
+     * ===== After sorting =====
+     */
+    const data = {
+        apple: 1,
+        banana: 2,
+        zebra: 3,
+    };
+    ```
+
+### public_field_definition
+- query:
+    ```schema
+    (public_field_definition (property_identifier) @identifier) @block
+    ```
+- example:
+    ```javascript
+    /*
+     * ===== Before sorting =====
+     */
+    class MyClass {
+        zebra = "zebra";
+        apple = "apple";
+        banana = "banana";
+    }
+
+    /*
+     * ===== After sorting =====
+     */
+    class MyClass {
+        apple = "apple";
+        banana = "banana";
+        zebra = "zebra";
+    }
+    ```
+
+### switch_case
+- query:
+    ```schema
+    (switch_case
+      value: ([ (binary_expression) (identifier) (number) (string) ] @identifier)
+    ) @block
+    ```
+- example:
+    ```javascript
+    /*
+     * ===== Before sorting =====
+     */
+    switch (value) {
+        case "zebra":
+            console.log("zebra");
+            break;
+        case "apple":
+            console.log("apple");
+            break;
+        case "banana":
+            console.log("banana");
+            break;
+    }
+
+    /*
+     * ===== After sorting =====
+     */
+    switch (value) {
+        case "apple":
+            console.log("apple");
+            break;
+        case "banana":
+            console.log("banana");
+            break;
+        case "zebra":
+            console.log("zebra");
+            break;
+    }
+    ```
 ## lua<a name="lua"></a>
+### assignment_statement
+- query:
+    ```schema
+    (assignment_statement
+      (variable_list
+        (dot_index_expression
+          field: (identifier) @identifier))
+    ) @block
+    ```
+- example:
+    ```lua
+    /*
+     * ===== Before sorting =====
+     */
+    module.zebra = "zebra"
+    module.apple = "apple"
+    module.banana = "banana"
 
+    /*
+     * ===== After sorting =====
+     */
+    module.apple = "apple"
+    module.banana = "banana"
+    module.zebra = "zebra"
+    ```
+
+### field
+- query:
+    ```schema
+    (field (identifier) @identifier) @block
+    ```
+- example:
+    ```lua
+    /*
+     * ===== Before sorting =====
+     */
+    local data = {
+        zebra = "zebra",
+        apple = "apple",
+        banana = "banana",
+    }
+
+    /*
+     * ===== After sorting =====
+     */
+    local data = {
+        apple = "apple",
+        banana = "banana",
+        zebra = "zebra",
+    }
+    ```
+
+### function_call
+- query:
+    ```schema
+    (function_call name: (identifier) @identifier) @block
+    ```
+- example:
+    ```lua
+    /*
+     * ===== Before sorting =====
+     */
+    processData()
+    calculateSum()
+    validateInput()
+
+    /*
+     * ===== After sorting =====
+     */
+    calculateSum()
+    processData()
+    validateInput()
+    ```
+
+### function_declaration
+- query:
+    ```schema
+    ([
+        (function_declaration (identifier) @identifier)
+        (function_declaration
+            (method_index_expression
+                method: (identifier) @identifier))
+    ]) @block
+    ```
+- example:
+    ```lua
+    /*
+     * ===== Before sorting =====
+     */
+    function processData()
+        -- implementation
+    end
+
+    function MyClass:calculateSum()
+        -- implementation
+    end
+
+    function validateInput()
+        -- implementation
+    end
+
+    /*
+     * ===== After sorting =====
+     */
+    function MyClass:calculateSum()
+        -- implementation
+    end
+
+    function processData()
+        -- implementation
+    end
+
+    function validateInput()
+        -- implementation
+    end
+    ```
+
+### variable_declaration
+- query:
+    ```schema
+    (variable_declaration
+        (assignment_statement
+            (variable_list (identifier) @identifier)
+        )
+    ) @block
+    ```
+- example:
+    ```lua
+    /*
+     * ===== Before sorting =====
+     */
+    local zebra = "zebra"
+    local apple = "apple"
+    local banana = "banana"
+
+    /*
+     * ===== After sorting =====
+     */
+    local apple = "apple"
+    local banana = "banana"
+    local zebra = "zebra"
+    ```
 ## scss<a name="scss"></a>
-
-## twig<a name="twig"></a>
+Supports [css](#css) definitions.
 
 ## typescript<a name="typescript"></a>
+Supports [javascript](#javascript) definitions.
+
+### interface_declaration
+- query:
+    ```schema
+    [
+        (interface_declaration (type_identifier) @identifier)
+        (export_statement (interface_declaration (type_identifier) @identifier))
+    ] @block
+    ```
+- example:
+    ```typescript
+    /*
+     * ===== Before sorting =====
+     */
+    interface ZebraInterface {
+        // properties
+    }
+
+    interface AppleInterface {
+        // properties
+    }
+
+    export interface BananaInterface {
+        // properties
+    }
+
+    /*
+     * ===== After sorting =====
+     */
+    interface AppleInterface {
+        // properties
+    }
+
+    export interface BananaInterface {
+        // properties
+    }
+
+    interface ZebraInterface {
+        // properties
+    }
+    ```
+
+### property_signature
+- query:
+    ```schema
+    (property_signature (property_identifier) @identifier) @block
+    ```
+- example:
+    ```typescript
+    /*
+     * ===== Before sorting =====
+     */
+    interface MyInterface {
+        zebra: string;
+        apple: number;
+        banana: boolean;
+    }
+
+    /*
+     * ===== After sorting =====
+     */
+    interface MyInterface {
+        apple: number;
+        banana: boolean;
+        zebra: string;
+    }
+    ```
+
+### type_alias_declaration
+- query:
+    ```schema
+    [
+        (type_alias_declaration name: (type_identifier) @identifier)
+        (export_statement (type_alias_declaration name: (type_identifier) @identifier))
+    ] @block
+    ```
+- example:
+    ```typescript
+    /*
+     * ===== Before sorting =====
+     */
+    type ZebraType = string;
+    type AppleType = number;
+    export type BananaType = boolean;
+
+    /*
+     * ===== After sorting =====
+     */
+    type AppleType = number;
+    export type BananaType = boolean;
+    type ZebraType = string;
+    ```
 
 ## vue<a name="vue"></a>
+### directive_attribute
+- query:
+    ```schema
+    (directive_attribute (directive_value) @identifier) @block
+    ```
+- example:
+    ```vue
+    /*
+     * ===== Before sorting =====
+     */
+    <template>
+      <div v-if="show" v-for="item in items" v-model="value" />
+    </template>
+
+    /*
+     * ===== After sorting =====
+     */
+    <template>
+      <div v-for="item in items" v-if="show" v-model="value" />
+    </template>
+    ```
+
+### Embedded Languages
+In the `<script>` section, supports [javascript](#javascript) and [typescript](#typescript).
+In the `<style>` section, supports [css](#css) and [scss](#scss).
+
