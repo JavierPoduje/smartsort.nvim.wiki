@@ -237,8 +237,8 @@
 - query:
     ```schema
     [
-        (export_statement (class_declaration (type_identifier) @identifier))
-        (class_declaration (type_identifier) @identifier)
+        (export_statement (class_declaration (identifier) @identifier))
+        (class_declaration (identifier) @identifier)
     ] @block
     ```
 - example:
@@ -764,4 +764,5 @@ Supports [javascript](#javascript) definitions.
 ### Embedded Languages
 In the `<script>` section, supports [javascript](#javascript) and [typescript](#typescript).
 In the `<style>` section, supports [css](#css) and [scss](#scss).
+
 
