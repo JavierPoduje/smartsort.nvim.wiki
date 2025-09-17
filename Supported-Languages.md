@@ -409,7 +409,10 @@
 ### pair
 - query:
     ```schema
-    (pair (property_identifier) @identifier) @block
+    [
+      (pair (property_identifier) @identifier)
+      ((shorthand_property_identifier) @identifier)
+    ] @block
     ```
 - example:
     ```javascript
@@ -430,6 +433,37 @@
         banana: 2,
         zebra: 3,
     };
+    ```
+
+### shorthand_property_identifier
+- query:
+    ```schema
+    [
+      (pair (property_identifier) @identifier)
+      ((shorthand_property_identifier) @identifier)
+    ] @block
+    ```
+- example:
+    ```javascript
+    /*
+     * ===== Before sorting =====
+     */
+    const aaa = 'aaa';
+
+    export default {
+      bbb: 'bbb',
+      aaa,
+    }
+
+    /*
+     * ===== After sorting =====
+     */
+    const aaa = 'aaa';
+
+    export default {
+      aaa,
+      bbb: 'bbb',
+    }
     ```
 
 ### public_field_definition
@@ -811,4 +845,5 @@ In the `<style>` section, supports [css](#css) and [scss](#scss).
         :title="title" />
     </template>
     ```
+
 
