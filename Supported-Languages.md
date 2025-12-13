@@ -3,6 +3,7 @@
 - [go](#go)
 - [javascript](#javascript)
 - [lua](#lua)
+- [python](#python)
 - [scss](#scss)
 - [typescript](#typescript)
 - [vue](#vue)
@@ -674,6 +675,90 @@
     local banana = "banana"
     local zebra = "zebra"
     ```
+## python<a name="python"></a>
+### class_definition
+- query:
+    ```schema
+    (class_definition
+        name: (identifier) @identifier
+    ) @block
+    ```
+- example:
+    ```python
+    #
+    # ===== Before sorting =====
+    #
+    class BClass:
+        def __init__(self, b):
+            self.b = b
+
+    class AClass:
+        def __init__(self, a):
+            self.a = a
+
+    #
+    # ===== After sorting =====
+    #
+    class AClass:
+        def __init__(self, a):
+            self.a = a
+
+    class BClass:
+        def __init__(self, b):
+            self.b = b
+    ```
+
+### expression_statement
+- query:
+    ```schema
+    (expression_statement
+        (assignment
+            left: (identifier) @identifier
+        )
+    ) @block
+    ```
+- example:
+    ```python
+    #
+    # ===== Before sorting =====
+    #
+    foo = "foo"
+    bar = "bar"
+
+    #
+    # ===== After sorting =====
+    #
+    bar = "bar"
+    foo = "foo"
+    ```
+
+### function_definition
+- query:
+    ```schema
+    (function_definition
+        name: (identifier) @identifier
+    ) @block
+    ```
+- example:
+    ```python
+    #
+    # ===== Before sorting =====
+    #
+    def foo():
+        print("foo")
+
+    def bar():
+        print("bar")
+
+    #
+    # ===== After sorting =====
+    #
+    def bar():
+        print("bar")
+
+    def foo():
+        print("foo")
+    ```
 ## scss<a name="scss"></a>
 Supports [css](#css) definitions.
 
@@ -845,5 +930,3 @@ In the `<style>` section, supports [css](#css) and [scss](#scss).
         :title="title" />
     </template>
     ```
-
-
